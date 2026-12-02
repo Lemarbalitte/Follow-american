@@ -1,124 +1,684 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Threads Links</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            font-size: 18px;
-            padding: 20px;
-        }
+<title>Threads Links</title>
 
-        .group {
-            margin-bottom: 25px;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        a {
-            display: block;
-            margin: 8px 0;
-            color: #0066cc;
-            text-decoration: none;
-        }
+body {
+    margin: 0;
+    padding: 30px;
+    background: #0b0d10;
+    color: #f1f3f5;
+    font-family: Arial, Helvetica, sans-serif;
+}
 
-        a:hover {
-            text-decoration: underline;
-        }
-    </style>
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+.header {
+    background: #14171c;
+    border: 1px solid #252a31;
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 35px rgba(0,0,0,.25);
+}
+
+.header h1 {
+    margin: 0 0 8px;
+    font-size: 24px;
+}
+
+.header p {
+    margin: 0;
+    color: #8d96a3;
+    font-size: 14px;
+}
+
+.group {
+    background: #14171c;
+    border: 1px solid #252a31;
+    border-radius: 16px;
+    padding: 10px;
+    margin-bottom: 18px;
+}
+
+.link {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 46px;
+    padding: 0 14px;
+    margin: 4px 0;
+    color: #f1f3f5;
+    text-decoration: none;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    transition:
+        background .15s ease,
+        border-color .15s ease,
+        transform .1s ease;
+}
+
+.link:hover {
+    background: #1d2229;
+    border-color: #303640;
+    transform: translateX(3px);
+}
+
+.link:active {
+    transform: scale(.99);
+}
+
+.number {
+    width: 48px;
+    flex-shrink: 0;
+    color: #68717d;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.username {
+    color: #f5f7fa;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.copy-status {
+    position: fixed;
+    left: 50%;
+    bottom: 25px;
+    transform: translate(-50%, 20px);
+    background: #20252d;
+    border: 1px solid #353c46;
+    color: #fff;
+    padding: 11px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+        opacity .2s ease,
+        transform .2s ease;
+    box-shadow: 0 10px 35px rgba(0,0,0,.4);
+}
+
+.copy-status.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .header {
+        padding: 18px;
+    }
+
+    .link {
+        min-height: 44px;
+        padding: 0 10px;
+    }
+
+    .number {
+        width: 42px;
+    }
+}
+</style>
+
 </head>
 
 <body>
 
-<div class="group">
-    <a href="https://www.instagram.com/joerogan/">1. joerogan</a>
-    <a href="https://www.instagram.com/theovon/">2. theovon</a>
-    <a href="https://www.instagram.com/kaicenat/">3. kaicenat</a>
-    <a href="https://www.instagram.com/ishowspeed/">4. ishowspeed</a>
-    <a href="https://www.instagram.com/adinross/">5. adinross</a>
-    <a href="https://www.instagram.com/druski/">6. druski</a>
-    <a href="https://www.instagram.com/danawhite/">7. danawhite</a>
-    <a href="https://www.instagram.com/davidgoggins/">8. davidgoggins</a>
-    <a href="https://www.instagram.com/hubermanlab/">9. hubermanlab</a>
-    <a href="https://www.instagram.com/lexfridman/">10. lexfridman</a>
-    <a href="https://www.instagram.com/mrbeast/">11. mrbeast</a>
-    <a href="https://www.instagram.com/stoolpresidente/">12. stoolpresidente</a>
-    <a href="https://www.instagram.com/nelkboys/">13. nelkboys</a>
-    <a href="https://www.instagram.com/patmcafeeshow/">14. patmcafeeshow</a>
-    <a href="https://www.instagram.com/shannonsharpe84/">15. shannonsharpe84</a>
-    <a href="https://www.instagram.com/benchwarmerbran/">16. benchwarmerbran</a>
-    <a href="https://www.instagram.com/dudeperfect/">17. dudeperfect</a>
-    <a href="https://www.instagram.com/bradleymartyn/">18. bradleymartyn</a>
-    <a href="https://www.instagram.com/kimkardashian/">19. kim kardashian</a>
-    <a href="https://www.instagram.com/iamcardib/">20. cardi B</a>
-    <a href="https://www.instagram.com/haileybieber//">21. hailey Rhode Bieber</a>
-    <a href="https://www.instagram.com/isaacperrins/">22. isaacperrins</a>
-    <a href="https://www.instagram.com/celine.dept/">23. celine.dept</a>
+<div class="container">
+
+    <div class="header">
+        <h1>Threads Links</h1>
+        <p>Clique sur un profil pour copier uniquement le username</p>
+    </div>
+
+
+    <!-- GROUPE 1 -->
+    <div class="group">
+
+        <a class="link" href="https://www.instagram.com/joerogan/">
+            <span class="number">01.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/theovon/">
+            <span class="number">02.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/kaicenat/">
+            <span class="number">03.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/ishowspeed/">
+            <span class="number">04.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/adinross/">
+            <span class="number">05.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/druski/">
+            <span class="number">06.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/danawhite/">
+            <span class="number">07.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/davidgoggins/">
+            <span class="number">08.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/hubermanlab/">
+            <span class="number">09.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/lexfridman/">
+            <span class="number">10.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/mrbeast/">
+            <span class="number">11.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/stoolpresidente/">
+            <span class="number">12.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/nelkboys/">
+            <span class="number">13.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/patmcafeeshow/">
+            <span class="number">14.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/shannonsharpe84/">
+            <span class="number">15.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/benchwarmerbran/">
+            <span class="number">16.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/dudeperfect/">
+            <span class="number">17.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/bradleymartyn/">
+            <span class="number">18.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/kimkardashian/">
+            <span class="number">19.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/iamcardib/">
+            <span class="number">20.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/haileybieber//">
+            <span class="number">21.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/isaacperrins/">
+            <span class="number">22.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/celine.dept/">
+            <span class="number">23.</span>
+            <span class="username"></span>
+        </a>
+
+    </div>
+
+
+    <!-- GROUPE 2 -->
+    <div class="group">
+
+        <a class="link" href="https://www.instagram.com/_sophiesilva_">
+            <span class="number">24.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/realcamillaara/">
+            <span class="number">25.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/allie_brink13/">
+            <span class="number">26.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/brookemonk/">
+            <span class="number">27.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/valentinabrunno/">
+            <span class="number">28.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/lexi_marvel/">
+            <span class="number">29.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/sophiedee/">
+            <span class="number">30.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/swfx_real/">
+            <span class="number">31.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/swfx_real/">
+            <span class="number">32.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/shakira/">
+            <span class="number">33.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/anastasile/">
+            <span class="number">34.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/lovejadet33n/">
+            <span class="number">35.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/thedandangler/">
+            <span class="number">36.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/salarrea/">
+            <span class="number">37.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/miakhalifa/">
+            <span class="number">38.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/heynikahazel/">
+            <span class="number">39.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/virginiasanhouse/">
+            <span class="number">40.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/heynikahazel/">
+            <span class="number">41.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/lavidadejulissa/">
+            <span class="number">42.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/gigihadid/">
+            <span class="number">43.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/masdejulissa/">
+            <span class="number">44.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/taylorfrankiepaul/">
+            <span class="number">45.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/juliaaburch/">
+            <span class="number">46.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/avaxreyess/">
+            <span class="number">47.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/jellybeanxoo/">
+            <span class="number">48.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/jennajohnson/">
+            <span class="number">49.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/kat_braden/">
+            <span class="number">50.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/sofiavergara/">
+            <span class="number">51.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/sofiavergara/">
+            <span class="number">52.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/aishahsofey/">
+            <span class="number">53.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/jlo/">
+            <span class="number">54.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/maddiepricelol/">
+            <span class="number">55.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/aivanelli/">
+            <span class="number">56.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/khloekardashian/">
+            <span class="number">57.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/natalieexking/">
+            <span class="number">58.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/leahhalton/">
+            <span class="number">59.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/sophiexraain/">
+            <span class="number">60.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/selenagomez/">
+            <span class="number">61.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/breckiehill/">
+            <span class="number">62.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/piperrockelle/">
+            <span class="number">63.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/amouranth/">
+            <span class="number">64.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/juliafilippo_/">
+            <span class="number">65.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/beautyandbrainswithatwist/">
+            <span class="number">66.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/beautyandbrainswithatwist/">
+            <span class="number">67.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/swfx_real/">
+            <span class="number">68.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/haleyybaylee/">
+            <span class="number">69.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/sarahhrvey/">
+            <span class="number">70.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/melimtx/">
+            <span class="number">71.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/itsbabytana/">
+            <span class="number">72.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/kristy.sarah//">
+            <span class="number">73.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/daddyissues_/">
+            <span class="number">74.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/realcamillaara/">
+            <span class="number">75.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/sabrinacarpenter/">
+            <span class="number">76.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/sondrablust/">
+            <span class="number">77.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/hollymadison//">
+            <span class="number">78.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/summerxiris/">
+            <span class="number">79.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/vega_thompson/">
+            <span class="number">80.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="https://www.instagram.com/milliebobbybrown/">
+            <span class="number">81.</span>
+            <span class="username"></span>
+        </a>
+
+        <a class="link" href="xxxxxxxxxxxxxxxxxxxxxx">
+            <span class="number">82.</span>
+            <span class="username">xxxx</span>
+        </a>
+
+        <a class="link" href="xxxxxxxxxxxxxxxxxxxxxx/">
+            <span class="number">83.</span>
+            <span class="username">xxxx</span>
+        </a>
+
+    </div>
+
 </div>
 
-<div class="group">
-    <a href="https://www.instagram.com/_sophiesilva_">sophiesilva</a>
-    <a href="https://www.instagram.com/realcamillaara/">realcamillaara</a>
-    <a href="https://www.instagram.com/allie_brink13/">allie_brink13</a>
-    <a href="https://www.instagram.com/brookemonk/">brookemonk</a>
-    <a href="https://www.instagram.com/valentinabrunno/">valentinabrunno</a>
-    <a href="https://www.instagram.com/lexi_marvel/">lexi_marvel</a>
-    <a href="https://www.instagram.com/sophiedee/">sophiedee</a>
-    <a href="https://www.instagram.com/swfx_real/">swfx_real</a>
-    <a href="https://www.instagram.com/swfx_real/">swfx_real</a>
-    <a href="https://www.instagram.com/shakira/">shakira</a>
-    <a href="https://www.instagram.com/anastasile/">anastasile</a>
-    <a href="https://www.instagram.com/lovejadet33n/">lovejadet33n</a>
-    <a href="https://www.instagram.com/thedandangler/">thedandangler</a>
-    <a href="https://www.instagram.com/salarrea/">salarrea</a>
-    <a href="https://www.instagram.com/miakhalifa/">miakhalifa</a>
-    <a href="https://www.instagram.com/heynikahazel/">heynikahazel</a>
-    <a href="https://www.instagram.com/virginiasanhouse/">virginiasanhouse</a>
-    <a href="https://www.instagram.com/heynikahazel/">heynikahazel</a>
-    <a href="https://www.instagram.com/lavidadejulissa/">lavidadejulissa</a>
-    <a href="https://www.instagram.com/gigihadid/">gigihadid</a>
-    <a href="https://www.instagram.com/masdejulissa/">masdejulissa</a>
-    <a href="https://www.instagram.com/taylorfrankiepaul/">taylorfrankiepaul</a>
-    <a href="https://www.instagram.com/juliaaburch/">juliaaburch</a>
-    <a href="https://www.instagram.com/avaxreyess/">avaxreyess</a>
-    <a href="https://www.instagram.com/jellybeanxoo/">jellybeanxoo</a>
-    <a href="https://www.instagram.com/jennajohnson/">jennajohnson</a>
-    <a href="https://www.instagram.com/kat_braden/">kat_braden</a>
-    <a href="https://www.instagram.com/sofiavergara/">sofiavergara</a>
-    <a href="https://www.instagram.com/sofiavergara/">sofiavergara</a>
-    <a href="https://www.instagram.com/aishahsofey/">aishahsofey</a>
-    <a href="https://www.instagram.com/jlo/">jlo</a>
-    <a href="https://www.instagram.com/maddiepricelol/">maddiepricelol</a>
-    <a href="https://www.instagram.com/aivanelli/">aivanelli</a>
-    <a href="https://www.instagram.com/khloekardashian/">khloekardashian</a>
-    <a href="https://www.instagram.com/natalieexking/">natalieexking</a>
-    <a href="https://www.instagram.com/leahhalton/">leahhalton</a>
-    <a href="https://www.instagram.com/sophiexraain/">sophiexraain</a>
-    <a href="https://www.instagram.com/selenagomez/">selenagomez</a>
-    <a href="https://www.instagram.com/breckiehill/">breckiehill</a>
-    <a href="https://www.instagram.com/piperrockelle/">piperrockelle</a>
-    <a href="https://www.instagram.com/amouranth/">amouranth</a>
-    <a href="https://www.instagram.com/juliafilippo_/">juliafilippo</a>
-    <a href="https://www.instagram.com/beautyandbrainswithatwist/">xxxx</a>
-    <a href="https://www.instagram.com/beautyandbrainswithatwist/">beautyandbrainswithatwist</a>
-    <a href="https://www.instagram.com/swfx_real/">swfx_real</a>
-    <a href="https://www.instagram.com/haleyybaylee/">haleyybaylee</a>
-    <a href="https://www.instagram.com/sarahhrvey/">sarahhrvey</a>
-    <a href="https://www.instagram.com/melimtx/">melimtx</a>
-    <a href="https://www.instagram.com/itsbabytana/">itsbabytana</a>
-    <a href="https://www.instagram.com/kristy.sarah//">kristy.sarah</a>
-    <a href="https://www.instagram.com/daddyissues_/">daddyissues_</a>
-    <a href="https://www.instagram.com/realcamillaara/">realcamillaar</a>
-    <a href="https://www.instagram.com/sabrinacarpenter/">abrinacarpente</a>
-    <a href="https://www.instagram.com/sondrablust/">sondrablust</a>
-    <a href="https://www.instagram.com/hollymadison//">hollymadison</a>
-    <a href="https://www.instagram.com/summerxiris/">summerxiris</a>
-    <a href="https://www.instagram.com/vega_thompson/">ega_thompson</a>
-    <a href="https://www.instagram.com/milliebobbybrown/">milliebobbybrown</a>
-    <a href="xxxxxxxxxxxxxxxxxxxxxx">xxxx</a>
-    <a href="xxxxxxxxxxxxxxxxxxxxxx/">xxxx</a>
+<div id="copyStatus" class="copy-status">
+    ✓ Username copié
 </div>
+
+
+<script>
+document.querySelectorAll(".link").forEach(function(link) {
+
+    const usernameElement = link.querySelector(".username");
+    let username = "";
+
+    try {
+        const url = new URL(link.href);
+
+        if (url.hostname.includes("instagram.com")) {
+
+            username = url.pathname
+                .replace(/^\/+|\/+$/g, "");
+
+            if (username) {
+                usernameElement.textContent = username;
+            }
+        }
+
+    } catch (error) {
+        // Lien invalide : on conserve le texte existant.
+    }
+
+
+    link.addEventListener("click", async function(event) {
+
+        // Empêche complètement l'ouverture du lien.
+        event.preventDefault();
+
+        const textToCopy = usernameElement.textContent.trim();
+
+        if (!textToCopy) {
+            return;
+        }
+
+
+        // Méthode principale.
+        try {
+
+            await navigator.clipboard.writeText(textToCopy);
+
+            showCopied();
+
+        } catch (error) {
+
+            // Méthode de secours pour les fichiers HTML locaux.
+            try {
+
+                const textarea = document.createElement("textarea");
+
+                textarea.value = textToCopy;
+                textarea.style.position = "fixed";
+                textarea.style.left = "-9999px";
+                textarea.style.top = "0";
+
+                document.body.appendChild(textarea);
+
+                textarea.focus();
+                textarea.select();
+
+                document.execCommand("copy");
+
+                textarea.remove();
+
+                showCopied();
+
+            } catch (fallbackError) {
+
+                console.error(
+                    "Impossible de copier le username :",
+                    fallbackError
+                );
+            }
+        }
+    });
+});
+
+
+function showCopied() {
+
+    const status = document.getElementById("copyStatus");
+
+    status.textContent = "✓ Username copié";
+
+    status.classList.add("show");
+
+    clearTimeout(window.copyTimer);
+
+    window.copyTimer = setTimeout(function() {
+
+        status.classList.remove("show");
+
+    }, 1200);
+}
+</script>
 
 </body>
 </html>
